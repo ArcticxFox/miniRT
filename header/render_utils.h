@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_utils.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 15:42:26 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 16:07:46 by ejones           ###   ########.fr       */
+/*   Updated: 2026/11/30 13:00:42 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,13 @@
 # include "render_types.h"
 # include "input_types.h"
 # include "../MacroLibX/includes/mlx.h"
+
+typedef struct s_ambient_rgb
+{
+	uint8_t a_red;
+	uint8_t a_green;
+	uint8_t a_blue;
+}	t_ambient_rgb;
 
 int			init_scene(t_tmp_data *tmp, t_data *scene);
 void		free_tmp_data(t_tmp_data *minirt);

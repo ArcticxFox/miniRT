@@ -36,6 +36,7 @@ SRC := \
 	error_handling/errors.c \
 	rendering/scene.c \
 	rendering/scene_utils.c \
+	rendering/scene_utils_ray_color.c \
 	rendering/render_scene.c \
 	rendering/acceleration/bvh_aabb.c \
 	rendering/acceleration/bvh_builds.c \
