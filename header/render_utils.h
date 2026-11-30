@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_utils.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 15:42:26 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/30 13:00:42 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:17:07 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@
 
 typedef struct s_ambient_rgb
 {
-	uint8_t a_red;
-	uint8_t a_green;
-	uint8_t a_blue;
+	uint8_t	a_red;
+	uint8_t	a_green;
+	uint8_t	a_blue;
 }	t_ambient_rgb;
 
 int			init_scene(t_tmp_data *tmp, t_data *scene);
@@ -32,7 +32,6 @@ void		free_tmp_data(t_tmp_data *minirt);
 bool		hit_sphere(t_sphere *sp, t_query *query);
 bool		hit_plane(t_pl *pl, t_query *query);
 bool		hit_cylinder(t_cy *cy, t_query *query);
-
 
 //Raytracing
 mlx_color	ssaa(t_mlx *mlx, int x, int y);

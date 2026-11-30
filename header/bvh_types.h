@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bvh_types.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 17:39:55 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/26 15:21:00 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:19:37 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,18 +59,18 @@ typedef struct s_bvh_node
 	t_aabb	bounds;
 	union
 	{
-		struct
+		struct s_children
 		{
 			struct s_bvh_node	*left;
 			struct s_bvh_node	*right;
-		} children;
-		struct
+		}	children;
+		struct s_leaf
 		{
 			int	start;
 			int	count;
-		} leaf;
+		}	leaf;
 	};
-	bool	is_leaf;
+	bool	ileaf;
 }	t_bvh_node;
 
 typedef struct s_bvh_stats

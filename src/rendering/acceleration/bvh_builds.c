@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bvh_builds.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:06:19 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 16:55:03 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:21:23 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@ static t_bvh_node	*build_node(t_bvh *bvh, t_range r)
 	node->bounds = range_bounds(bvh, r);
 	if (r.end - r.start <= LEAF_HIGH)
 	{
-		node->is_leaf = true;
+		node->ileaf = true;
 		node->leaf.start = r.start;
 		node->leaf.count = r.end - r.start;
 		return (node);
 	}
-	node->is_leaf = false;
+	node->ileaf = false;
 	mid = split_range(bvh, r, node->bounds);
 	node->children.left = build_node(bvh, (t_range){r.start, mid});
 	node->children.right = build_node(bvh, (t_range){mid, r.end});

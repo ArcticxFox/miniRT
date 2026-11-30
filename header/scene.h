@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 15:48:10 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 15:46:27 by ejones           ###   ########.fr       */
+/*   Updated: 2026/11/30 17:20:45 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ typedef struct s_cylinder
 typedef struct s_object
 {
 	t_obj_type	type;
-	union
+	union u_data
 	{
 		t_sphere	sphere;
 		t_pl		plane;

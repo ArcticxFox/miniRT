@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 16:47:15 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 15:51:33 by ejones           ###   ########.fr       */
+/*   Updated: 2026/11/30 17:19:37 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static bool	hit_node(t_bvh *bvh, t_bvh_node *node, t_query *q)
 	bvh->stats.aabb_tests++;
 	if (!hit_aabb(q->ray, node->bounds, q->iv))
 		return (false);
-	if (node->is_leaf)
+	if (node->ileaf)
 		return (hit_leaf(bvh, node, q));
 	hit_l = hit_node(bvh, node->children.left, q);
 	hit_r = hit_node(bvh, node->children.right, q);
