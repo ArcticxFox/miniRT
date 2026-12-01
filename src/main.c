@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 15:08:30 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/27 16:08:03 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/01 17:59:15 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,21 +22,14 @@ void	free_tmp_data(t_tmp_data *minirt)
 		free(minirt->plane);
 	return ;
 }
-#include <time.h>
+
 double	get_time(void)
 {
-	struct timespec	ts;
+	struct timeval	tv;
 
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return ((double)ts.tv_sec + (double)ts.tv_nsec / 1e9);
+	gettimeofday(&tv, NULL);
+	return ((double)tv.tv_sec + (double)tv.tv_usec / 1000000.0);
 }
-// double	get_time(void)
-// {
-// 	struct timeval	tv;
-
-// 	gettimeofday(&tv, NULL);
-// 	return ((double)tv.tv_sec + (double)tv.tv_usec / 1000000.0);
-// }
 
 void	add_radius(t_tmp_data *scene)
 {

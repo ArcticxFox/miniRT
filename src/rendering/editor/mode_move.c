@@ -3,19 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   mode_move.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 14:43:42 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/26 15:44:10 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:57:50 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "mini_rt.h"
 
-t_vec	move_position(t_mlx *mlx, int mouse_x, int mouse_y)
+t_vec	move_position(t_mlx *mlx, int dx, int dy)
 {
-	int		dx;
-	int		dy;
 	double	depth;
 	double	world_unit_pixel;
 	t_vec	offset;
@@ -27,8 +25,8 @@ t_vec	move_position(t_mlx *mlx, int mouse_x, int mouse_y)
 				mlx->scene.camera.forward);
 		world_unit_pixel = 2 * depth
 			* tan(mlx->scene.camera.fov * 0.5 * M_PI / 180) / mlx->info.height;
-		dx = mouse_x - mlx->drag_start.x;
-		dy = mouse_y - mlx->drag_start.y;
+		dx = dx - mlx->drag_start.x;
+		dy = dy - mlx->drag_start.y;
 		offset = add(
 				multiply_scalar(mlx->scene.camera.right, dx * world_unit_pixel),
 				multiply_scalar(mlx->scene.camera.up, -dy * world_unit_pixel));
