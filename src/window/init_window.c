@@ -3,14 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   init_window.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 16:44:46 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 16:47:27 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:58:21 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "mini_rt.h"
+
+void	destroy_all(t_mlx *mlx)
+{
+	mlx_destroy_image(mlx->mlx, mlx->img);
+	mlx_destroy_window(mlx->mlx, mlx->win);
+	mlx_destroy_context(mlx->mlx);
+}
 
 static void	init_mlx_events(t_mlx *mlx)
 {
@@ -33,20 +40,25 @@ static void	init_keys(t_keys *keys)
 	keys->right_click = false;
 }
 
-void	init_window(t_mlx *mlx)
+static mlx_window_create_info	init_info(void)
 {
 	mlx_window_create_info	info;
 
-	mlx->mlx = mlx_init();
 	info = (mlx_window_create_info){0};
 	info.title = "My Ray Tracer";
 	info.width = 1280;
 	info.height = 720;
 	info.is_resizable = true;
-	mlx->info = info;
+	return (info);
+}
+
+void	init_window(t_mlx *mlx)
+{
+	mlx->mlx = mlx_init();
+	mlx->info = init_info();
 	mlx->needs_redraw = 1;
-	mlx->win = mlx_new_window(mlx->mlx, &info);
-	mlx->img = mlx_new_image(mlx->mlx, info.width, info.height);
+	mlx->win = mlx_new_window(mlx->mlx, &mlx->info);
+	mlx->img = mlx_new_image(mlx->mlx, mlx->info.width, mlx->info.height);
 	mlx->last_time = get_time();
 	init_keys(&mlx->keys);
 	mlx->old_mouse_pos.x = 0;
