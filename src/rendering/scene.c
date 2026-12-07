@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 18:01:03 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/07 12:52:46 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/07 12:58:43 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,14 +44,14 @@ void	print_tab(t_mlx *mlx)
 {
 	mlx_string_put(mlx->mlx, mlx->win, 20, 80,
 		(mlx_color){.rgba = 0x0020FFFF}, "Help Menu (Tab)");
-		mlx_set_font_scale(mlx->mlx, "default", 9.f);
-		mlx_string_put(mlx->mlx, mlx->win, 20, 100,
+	mlx_set_font_scale(mlx->mlx, "default", 9.f);
+	mlx_string_put(mlx->mlx, mlx->win, 20, 100,
 		(mlx_color){.rgba = 0x0020FFFF},
 		"Modes: Camera (c), Scale (s), Rotate (r), Move (m)");
-		mlx_string_put(mlx->mlx, mlx->win, 20, 120,
+	mlx_string_put(mlx->mlx, mlx->win, 20, 120,
 		(mlx_color){.rgba = 0x0020FFFF},
 		"Camera: Arrow keys, forward (f), backwards (b)");
-		mlx_string_put(mlx->mlx, mlx->win, 570, 120,
+	mlx_string_put(mlx->mlx, mlx->win, 570, 120,
 		(mlx_color){.rgba = 0x0020FFFF}, ", Rotate(Left click & drag mouse)");
 }
 
