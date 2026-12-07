@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   light_parse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:01:09 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/25 10:05:24 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/07 13:42:33 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 t_errors	light_parse(char **split, t_tmp_data *minirt)
 {
-	int	i;
-	int	ret;
+	int			i;
+	t_errors	ret;
 
 	i = 0;
 	ret = parse_coords(split[i], &minirt->light.lightpoint, -DBL_MAX, DBL_MAX);

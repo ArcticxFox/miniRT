@@ -134,6 +134,8 @@ For the project defense, it is recommended to prepare a collection of scenes sho
 
 ## Resources
 
+AI was used to understand the maths used in the some intersection, shadow maths, reorganise the .h and .c files \
+As well as how a BVH works.
 - https://stackoverflow.com/questions/7753361/construct-an-orthonormal-base-given-only-one-vector-in-3d
 
 - https://raytracing.github.io/books/RayTracingInOneWeekend.html

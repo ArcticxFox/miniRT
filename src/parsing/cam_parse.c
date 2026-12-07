@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cam_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:04:24 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/25 10:05:24 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/07 13:42:06 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ static int	parse_nov(char *str, t_vec *NOV)
 
 t_errors	cam_parse(char **split, t_tmp_data *minirt)
 {
-	int	i;
-	int	ret;
+	int			i;
+	t_errors	ret;
 
 	i = 0;
 	ret = parse_coords(split[i], &minirt->camera.origin, -DBL_MAX, DBL_MAX);
