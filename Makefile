@@ -1,3 +1,6 @@
+NAME := miniRT
+DEBUG_NAME := debug_miniRT
+
 MLX_DIR = MacroLibX
 MLX_REPO = https://github.com/seekrs/MacroLibX.git
 MLX_LIB = $(MLX_DIR)/libmlx.so
@@ -5,6 +8,7 @@ MLX_LIB = $(MLX_DIR)/libmlx.so
 LIBFT := src/my_libft/libft.a
 
 OBJ_DIR := obj
+DEBUG_OBJ_DIR := obj_debug
 INC_DIR := header
 
 SRC := \
@@ -48,45 +52,63 @@ SRC := \
 SRC := $(addprefix src/, $(SRC))
 
 OBJ := $(SRC:src/%.c=$(OBJ_DIR)/%.o)
+DEBUG_OBJ := $(SRC:src/%.c=$(DEBUG_OBJ_DIR)/%.o)
 
 CC := cc
-SPEED_FLAGS := -O3 -march=native
-LDFLAGS := -fsanitize=address,undefined -fno-omit-frame-pointer
+LDFLAGS := -lm -lSDL2
+
 CFLAGS := -Wall -Wextra -Werror -Wunused-function \
 	-I$(INC_DIR) -Isrc/my_libft/headers \
-	$(SPEED_FLAGS) -g \
 
+RELEASE_FLAGS := -O3 -march=native
 
-NAME := miniRT
+DEBUG_FLAGS := -g -O0 \
+				-fno-omit-frame-pointer \
+# -fsanitize=address,undefined
 
 all: $(NAME)
-# -Isrc/my_libft/headers
-$(NAME): $(LIBFT) $(OBJ) $(MLX_DIR)
-	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) $(MLX_LIB) \
-	-Imlx -I$(MLX_DIR)/includes \
-	-lm -lSDL2 -o $(NAME)
+
+$(NAME): $(LIBFT) $(MLX_LIB) $(OBJ)
+	$(CC) $(CFLAGS) $(RELEASE_FLAGS) $(OBJ) \
+		$(LIBFT) $(MLX_LIB) \
+		-Imlx -I$(MLX_DIR)/includes \
+		$(LDFLAGS) -o $(NAME)
+
+debug: $(DEBUG_NAME)
+
+$(DEBUG_NAME): $(LIBFT) $(MLX_LIB) $(DEBUG_OBJ)
+	$(CC) $(CFLAGS) $(DEBUG_FLAGS) $(DEBUG_OBJ) \
+		$(LIBFT) $(MLX_LIB) \
+		-Imlx -I$(MLX_DIR)/includes \
+		$(LDFLAGS) \
+		-o $(DEBUG_NAME)
 
 $(LIBFT):
-	$(MAKE) bonus -C src/my_libft
+	@$(MAKE) bonus -C src/my_libft
+	@$(MAKE) clean -C src/my_libft
 
 $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(RELEASE_FLAGS) -c $< -o $@
 
-$(MLX_DIR):
-	@git clone $(MLX_REPO) $(MLX_DIR)
+$(DEBUG_OBJ_DIR)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $(DEBUG_FLAGS) -c $< -o $@
 
-# debug:  $(LIBFT) $(OBJ) $(MLX_DIR)
-# 	$(CC) $(DEBUG_FLAGS) $(OBJ) $(LIBFT) -Isrc/my_libft/headers $(MLX_LIB) -Imlx -lm -lSDL2 -I$(MLX_DIR)/includes -o $(NAME)
+$(MLX_LIB):
+	$(MAKE) -C MacroLibX -j
 
 clean:
 	@$(MAKE) clean -C src/my_libft
 	@rm -rf $(OBJ_DIR)
-
-fclean: clean
+	@rm -rf $(DEBUG_OBJ_DIR)
+cleanlibX:
+	@$(MAKE) fclean -C MacroLibX
+fclean: clean clean_libX
 	@rm -rf $(NAME)
+	@rm -rf $(DEBUG_NAME)
 	@$(MAKE) fclean -C src/my_libft
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re clean_libX debug
