@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_line_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:29 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/25 10:02:13 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/07 13:23:23 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,14 @@ t_errors	parse_coords(char *str, t_vec *coords, double lower, double upper)
 	int			i;
 	t_errors	ret;
 
+	ret = MRT_OK;
 	input = split_multi_comma(str, &ret);
 	if (!input)
+	{
+		if (ret == MRT_OK)
+			ret = MRT_PARSE_LINE_ERR;
 		return (ret);
+	}
 	i = 0;
 	while (input[i])
 		i++;
@@ -40,7 +45,6 @@ char	**split_multi_comma(char *str, t_errors *err)
 	int		len;
 	char	**res;
 
-	*err = MRT_OK;
 	if (!str)
 		return (NULL);
 	len = ft_strlen(str);
@@ -70,7 +74,11 @@ t_errors	parse_colours(char *str, mlx_color *rgb)
 	ret = MRT_OK;
 	colours = split_multi_comma(str, &ret);
 	if (!colours)
+	{
+		if (ret == MRT_OK)
+			ret = MRT_PARSE_LINE_ERR;
 		return (ret);
+	}
 	ret = parse_int_array(colours, rgb, 0, 255);
 	rgb->a = 255;
 	ft_free_array(colours);
