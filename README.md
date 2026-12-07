@@ -1,3 +1,5 @@
+_This project has been created as part of the 42 curriculum by dlanehar, ejones_
+
 # miniRT
 ## Description
 <p style="font-size: 18px;">
@@ -7,6 +9,16 @@ Built using the MacroLibX, this project explores the fundamentals of 3D renderin
 </p>
 
 ## Instructions
+
+
+To compile:
+```cd minishell && make```
+
+To run the program:
+```./minishell```
+
+A prompt will appear. You may enter your commands to be executed.
+```minishell>[here]```
 
 ## Resources
 
@@ -18,7 +30,6 @@ Built using the MacroLibX, this project explores the fundamentals of 3D renderin
 
 ## Modes & Control
 
-
 | Key | Mode | Description |
 |:---:|:---|:---|
 | M | Move | Move selected objects |
@@ -26,8 +37,10 @@ Built using the MacroLibX, this project explores the fundamentals of 3D renderin
 | R | Rotate | Rotate selected objects |
 | C | Camera | Control the camera |
 
-<p align="center"> <img src="gif/move_objects.gif" width="200"  alt="Move mode">
-<img src="gif/forwards.gif" width="213 alt="forwards">
+<p align="center">
+<img src="gif/move_objects.gif" width="250"  alt="Move mode">
+<img src="gif/scale.gif" width="250" alt="Scale Mode">
+<img src="gif/rotate_object.gif" width="250" alt="Rotate mode">
 </p>
 
 ## Camera controls
@@ -35,13 +48,21 @@ Built using the MacroLibX, this project explores the fundamentals of 3D renderin
 | Keys | Actions|
 |---|---|
 | C | Enter Camera mode|
+| Left Click | Move mouse to change direction |
 | Arrow keys| Move camera left, right, up and down|
+| F | Move forwards |
+| B | Move Backwards |
 | - | Zoom out |
 | = | Zoom in |
+<p align="center">
+<img src="gif/forward_backwards.gif" width="250" alt="Camera mode">
+<img src="gif/camera_rotation.gif" width="250" alt="Camera rotations">
+<img src="gif/arrow_keys.gif" width="250" alt="Arrow Keys">
+</p>
 
 ## Features
 
-- Sphere, plane, cynlinder intersections
+- Sphere, plane, cylinder intersections
 - Camera movement and rotation
 - Object selection and manipulation
 - Lighting and shadows
