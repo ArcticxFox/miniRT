@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 15:08:30 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/01 17:59:15 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/07 14:53:42 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,7 @@ int	main(int ac, char **av)
 	render_moving_scene(&mlx, &mlx.scene.camera);
 	mlx_add_loop_hook(mlx.mlx, render_loop, &mlx);
 	mlx_loop(mlx.mlx);
-	mlx_destroy_image(mlx.mlx, mlx.img);
-	mlx_destroy_window(mlx.mlx, mlx.win);
-	mlx_destroy_context(mlx.mlx);
+	destroy_all(&mlx);
 	free(mlx.scene.items.objects);
 	free_bvh(&mlx.scene.items.bvh);
 	return (0);
