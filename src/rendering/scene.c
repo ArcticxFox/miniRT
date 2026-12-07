@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scene.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 18:01:03 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 16:41:24 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:52:46 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,21 @@ void	render_mode(t_mlx *mlx, double delta_time)
 		edit_object(mlx);
 }
 
+void	print_tab(t_mlx *mlx)
+{
+	mlx_string_put(mlx->mlx, mlx->win, 20, 80,
+		(mlx_color){.rgba = 0x0020FFFF}, "Help Menu (Tab)");
+		mlx_set_font_scale(mlx->mlx, "default", 9.f);
+		mlx_string_put(mlx->mlx, mlx->win, 20, 100,
+		(mlx_color){.rgba = 0x0020FFFF},
+		"Modes: Camera (c), Scale (s), Rotate (r), Move (m)");
+		mlx_string_put(mlx->mlx, mlx->win, 20, 120,
+		(mlx_color){.rgba = 0x0020FFFF},
+		"Camera: Arrow keys, forward (f), backwards (b)");
+		mlx_string_put(mlx->mlx, mlx->win, 570, 120,
+		(mlx_color){.rgba = 0x0020FFFF}, ", Rotate(Left click & drag mouse)");
+}
+
 void	print_camera_coords(t_mlx *mlx)
 {
 	char	str[15];
@@ -61,6 +76,11 @@ void	print_camera_coords(t_mlx *mlx)
 		(mlx_color){.rgba = 0x0020FFFF}, "z:");
 	mlx_string_put(mlx->mlx, mlx->win, 50, 60,
 		(mlx_color){.rgba = 0x0020FFFF}, str);
+	mlx_set_font_scale(mlx->mlx, "default", 9.f);
+	mlx_string_put(mlx->mlx, mlx->win, 20, 80,
+		(mlx_color){.rgba = 0x0020FFFF}, "Help Menu (Tab)");
+	if (mlx->keys.tab)
+		print_tab(mlx);
 }
 
 void	render_loop(void *param)

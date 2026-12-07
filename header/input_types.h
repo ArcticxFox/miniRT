@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input_types.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 18:41:05 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/26 15:22:00 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:23:53 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ typedef struct s_keys
 	bool	down;
 	bool	right;
 	bool	left;
+	bool	tab;
 	bool	backwards;
 	bool	forwards;
 	bool	left_click;

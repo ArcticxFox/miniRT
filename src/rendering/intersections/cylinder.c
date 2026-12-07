@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/22 15:51:43 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 16:11:53 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/01 18:42:34 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ bool	check_cap(t_cy *cy, t_query *query, double sign, double denom)
 		return (false);
 	p = ray_at(query->ray, t);
 	oc = sub(p, center);
-	if (dot(oc, oc) > cy->r * cy->r)
+	if (dot(oc, oc) > cy->r * cy->r + 1e-5)
 		return (false);
 	query->hit->t = t;
 	query->hit->point = p;
@@ -47,7 +47,7 @@ bool	check_cylinder_roots(t_cy *cy, t_query *query, double root)
 
 	p = ray_at(query->ray, root);
 	m = dot(sub(p, cy->center), cy->axis_dir);
-	if (fabs(m) > cy->h / 2)
+	if (fabs(m) > cy->h / 2 + 1e-5)
 		return (false);
 	radial = sub(sub(p, cy->center), multiply_scalar(cy->axis_dir, m));
 	query->hit->t = root;

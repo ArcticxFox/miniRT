@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_keys.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:50:22 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/27 16:51:18 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:26:32 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ void	key_pressed(int key, void *param)
 	mlx = (t_mlx *) param;
 	if (key == 41)
 		mlx_loop_end(mlx->mlx);
+	if (key == TAB)
+		mlx->keys.tab = true;
 	if (handle_mode_key(mlx, key))
 		return ;
 	if (mlx->mode == MODE_CAMERA)
@@ -81,5 +83,7 @@ void	key_released(int key, void *param)
 
 	mlx = (t_mlx *)param;
 	printf("key == %d\n\n", key);
+	if (key == TAB)
+		mlx->keys.tab = false;
 	set_movement_key(mlx, key, false);
 }

@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 17:29:14 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 15:45:23 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/07 12:25:01 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@
 # define WINDOW_WIDTH	640.0
 # define WINDOW_HEIGTH	360.0
 
+# define TAB			43
 # define KEY_DOWN		82
 # define KEY_UP			81
 # define KEY_LEFT		80
