@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:48:07 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/25 10:05:24 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/10 17:52:00 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 t_errors	expand_obj_array(int *cap, void **obj, size_t size)
 {
+	if (!obj)
+		return (MRT_MALLOC);
 	*obj = ft_realloc(*obj, *cap * size, (*cap + 4) * size);
 	if (!(*obj))
 		return (MRT_MALLOC);

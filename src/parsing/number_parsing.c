@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 15:35:08 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/25 10:01:30 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/10 18:20:22 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,8 @@ t_errors	parse_float_array(char **in, t_vec *coords, double low, double up)
 			return (MRT_PARSE_LINE_ERR);
 		if (!valid_float_number(in[i]))
 			return (MRT_INVALID_NUM);
-		*coordinate[i] = ft_atof(in[i]);
-		if (*coordinate[i] < low || *coordinate[i] > up)
+		(*coordinate)[i] = ft_atof(in[i]);
+		if ((*coordinate)[i] < low || (*coordinate)[i] > up)
 			return (MRT_OUT_OF_BOUNDS);
 		i++;
 	}

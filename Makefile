@@ -64,7 +64,7 @@ RELEASE_FLAGS := -O3 -march=native
 
 DEBUG_FLAGS := -g -O0 \
 				-fno-omit-frame-pointer \
-# -fsanitize=address,undefined
+# 				-fsanitize=address,undefined
 
 all: $(NAME)
 

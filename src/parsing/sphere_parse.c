@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:50:45 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/25 10:05:24 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/10 17:53:22 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	*ft_realloc(void *ptr, int old_size, int new_size)
 {
 	void	*new;
 
-	new = ft_calloc(new_size, sizeof(*ptr));
+	new = ft_calloc(new_size, sizeof(ptr));
 	if (!new)
 		return (NULL);
 	if (ptr)
