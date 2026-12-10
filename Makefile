@@ -62,9 +62,7 @@ CFLAGS := -Wall -Wextra -Werror -Wunused-function \
 
 RELEASE_FLAGS := -O3 -march=native
 
-DEBUG_FLAGS := -g -O0 \
-				-fno-omit-frame-pointer \
-# 				-fsanitize=address,undefined
+NAME := miniRT
 
 all: $(NAME)
 
