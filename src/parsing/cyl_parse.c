@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:02:42 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/10 18:32:52 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/10 18:40:39 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ t_errors	cylinder_parse(char **split, t_tmp_data *minirt)
 
 	if (minirt->cyl_count == minirt->cyl_cap)
 	{
-		printf("hello world %p\n", (void **)&minirt->cylinder);
 		if (expand_obj_array(&minirt->cyl_cap, (void **)&minirt->cylinder,
 				sizeof(*minirt->cylinder)) != MRT_OK)
 			return (MRT_MALLOC);
