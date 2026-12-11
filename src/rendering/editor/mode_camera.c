@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 14:41:26 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/11 16:03:34 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/11 16:33:25 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ void	update_camera(t_mlx *mlx, double dt)
 {
 	int	mouse_x;
 	int	mouse_y;
-
 
 	mlx_mouse_get_pos(mlx->mlx, &mouse_x, &mouse_y);
 	camera_movement(mlx, dt);

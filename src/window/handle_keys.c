@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:50:22 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 14:57:24 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/11 16:34:28 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static void	set_movement_key(t_mlx *mlx, int key, bool pressed)
 static void	handle_camera_key(t_mlx *mlx, int key)
 {
 	if (key == 45)
-		mlx->scene.camera.fov = fmaxf(0.001,  mlx->scene.camera.fov * 0.98f);
+		mlx->scene.camera.fov = fmaxf(0.001, mlx->scene.camera.fov * 0.98f);
 	else if (key == 46 && mlx->scene.camera.fov < 180.0)
 		mlx->scene.camera.fov = fminf(180.0, mlx->scene.camera.fov * 1.02f);
 	if (key == 45 || key == 46)
