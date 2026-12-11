@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 16:44:46 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/07 14:58:21 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/11 14:49:38 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static mlx_window_create_info	init_info(void)
 	info.title = "My Ray Tracer";
 	info.width = 1280;
 	info.height = 720;
-	info.is_resizable = true;
+	info.is_resizable = false;
 	return (info);
 }
 
