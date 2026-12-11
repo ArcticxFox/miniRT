@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   light_parse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:01:09 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 15:12:18 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:51:10 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,7 @@ t_errors	light_parse(char **split, t_tmp_data *minirt)
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->light_count++;
+	if (minirt->light_count > 1)
+		return (MRT_INVALID_ALC);
 	return (MRT_OK);
 }

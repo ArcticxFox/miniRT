@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   amb_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:35:17 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 15:11:46 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:50:23 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,7 @@ t_errors	amb_parse(char **split, t_tmp_data *minirt)
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->alight_count++;
+	if (minirt->alight_count > 1)
+		return (MRT_INVALID_ALC);
 	return (ret);
 }

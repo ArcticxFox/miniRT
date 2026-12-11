@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   program_setup.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 14:21:48 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 15:26:50 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:52:56 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

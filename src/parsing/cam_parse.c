@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cam_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:04:24 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 15:12:03 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:50:51 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,5 +56,7 @@ t_errors	cam_parse(char **split, t_tmp_data *minirt)
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->cam_count++;
+	if (minirt->cam_count > 1)
+		return (MRT_INVALID_ALC);
 	return (MRT_OK);
 }
