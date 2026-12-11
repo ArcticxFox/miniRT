@@ -96,6 +96,8 @@ $(DEBUG_OBJ_DIR)/%.o: src/%.c
 $(MLX_LIB):
 	$(MAKE) -C MacroLibX -j
 
+git_clone_mlx:
+	git clone $(MLX_REPO)
 clean:
 	@$(MAKE) clean -C src/my_libft
 	@rm -rf $(OBJ_DIR)
@@ -109,4 +111,4 @@ fclean: clean clean_libX
 
 re: fclean all
 
-.PHONY: all clean fclean re clean_libX debug
+.PHONY: all clean fclean re clean_libX debug git_clone_mlx
