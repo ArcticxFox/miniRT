@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 14:41:26 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/27 15:46:40 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/11 16:03:34 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,8 @@ void	camera_mouse_rotate(t_mlx *mlx, double dx, double dy)
 	t_quat	q_yaw;
 	t_quat	q_pitch;
 
-	sensitivity = 0.002;
+	sensitivity = fminf(1.5f, fmax(0.4, sqrtf(mlx->scene.camera.fov / 60.0f)));
+	sensitivity *= 0.002f;
 	yaw = dx * sensitivity;
 	pitch = dy * sensitivity;
 	q_yaw = quat_from_axis_angle((t_vec){0, 1, 0}, yaw);
@@ -81,6 +82,7 @@ void	update_camera(t_mlx *mlx, double dt)
 {
 	int	mouse_x;
 	int	mouse_y;
+
 
 	mlx_mouse_get_pos(mlx->mlx, &mouse_x, &mouse_y);
 	camera_movement(mlx, dt);
