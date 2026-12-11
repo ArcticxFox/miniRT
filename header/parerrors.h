@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 10:14:39 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/26 15:22:38 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:18:18 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,9 @@ typedef enum e_errors
 	MRT_BAD_FOV,
 	MRT_BAD_BRIGHTNESS,
 	MRT_PARSE_LINE_ERR,
+	MRT_TOO_MANY_OBJS,
+	MRT_INVALID_ALC,
+	MRT_NO_OBJECTS,
 	MRT_OUT_OF_BOUNDS,
 	MRT_ERRNO,
 	MRT_OK,

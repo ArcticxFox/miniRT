@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   program_setup.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 14:21:48 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/10 17:36:35 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/11 15:26:50 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,12 @@ t_errors	load_scene_info(char *filename, t_tmp_data *minirt)
 	res = get_next_line(fd);
 	err_ret = lsi_loop(&res, minirt, fd);
 	close(fd);
+	if (minirt->alight_count != 1 || minirt->light_count != 1
+		|| minirt->cam_count != 1)
+		return (MRT_INVALID_ALC);
+	if (minirt->pl_count == 0 && minirt->sph_count == 0
+		&& minirt->cyl_count == 0)
+		return (MRT_NO_OBJECTS);
 	return (err_ret);
 }
 
@@ -55,17 +61,20 @@ t_errors	input_parsing(int ac, char **av)
 
 t_errors	data_init(t_tmp_data *scene)
 {
-	scene->sph_cap = 1;
+	scene->light_count = 0;
+	scene->alight_count = 0;
+	scene->cam_count = 0;
+	scene->sph_cap = 4;
 	scene->sph_count = 0;
 	scene->sphere = ft_calloc(scene->sph_cap, sizeof(t_sphere));
 	if (!scene->sphere)
 		return (MRT_MALLOC);
-	scene->pl_cap = 1;
+	scene->pl_cap = 4;
 	scene->pl_count = 0;
 	scene->plane = ft_calloc(scene->pl_cap, sizeof(t_pl));
 	if (!scene->plane)
 		return (MRT_MALLOC);
-	scene->cyl_cap = 1;
+	scene->cyl_cap = 4;
 	scene->cyl_count = 0;
 	scene->cylinder = ft_calloc(scene->cyl_cap, sizeof(t_cy));
 	if (!scene->cylinder)

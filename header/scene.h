@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scene.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 15:48:10 by ejones            #+#    #+#             */
-/*   Updated: 2026/11/30 17:20:45 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/11 15:08:35 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,11 @@ typedef struct s_camera
 typedef struct s_tmp_data
 {
 	t_amb_light	ambient_light;
+	int			alight_count;
 	t_camera	camera;
+	int			cam_count;
 	t_light		light;
+	int			light_count;
 	t_sphere	*sphere;
 	int			sph_cap;
 	int			sph_count;

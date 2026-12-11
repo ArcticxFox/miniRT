@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:04:24 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/07 13:42:06 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:12:03 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,5 +55,6 @@ t_errors	cam_parse(char **split, t_tmp_data *minirt)
 		return (MRT_OUT_OF_BOUNDS);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
+	minirt->cam_count++;
 	return (MRT_OK);
 }

@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 10:13:59 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/10/28 14:21:20 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:23:44 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,10 @@ void	print_error(t_errors error)
 		"Normalised orientation vector must have a value between -1.0 - 1.0",
 		"FOV must have a value between 0 - 180",
 		"Brightness must have a value between 0.0 - 1.0",
-		"Misconfiguration in scene file"
+		"Misconfiguration in scene file",
+		"Cannot load more than INT_MAX objects",
+		"Scene must have one camera, light, and ambient light source",
+		"Scene must have at least one sphere, plane, or cylinder"
 	};
 
 	if (error != MRT_ERRNO)

@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:01:09 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/07 13:42:33 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:12:18 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@ t_errors	light_parse(char **split, t_tmp_data *minirt)
 		return (MRT_OUT_OF_BOUNDS);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
+	minirt->light_count++;
 	return (MRT_OK);
 }
