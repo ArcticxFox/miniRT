@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cyl_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:02:42 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:48:58 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/14 23:49:20 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static t_errors	parse_nov(char *str, t_vec *NOV)
 	ret = parse_coords(str, NOV, -1.0, 1.0);
 	if (ret == MRT_OUT_OF_BOUNDS)
 		return (MRT_BAD_NOV);
-	printf("mrt_erro %d\n", ret);
 	return (ret);
 }
 
@@ -55,10 +54,12 @@ t_errors	parse_cyl_data(char **split, t_cy *cyl)
 	if (ret != MRT_OK)
 		return (ret);
 	i++;
-	ret = parse_colours(split[i], &cyl->rgb);
+	ret = do_colour_parsing(split[i], &cyl->rgb, i);
+	if (ret != MRT_OK)
+		return (ret);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
-	return (ret);
+	return (MRT_OK);
 }
 
 t_errors	cylinder_parse(char **split, t_tmp_data *minirt)
@@ -76,8 +77,8 @@ t_errors	cylinder_parse(char **split, t_tmp_data *minirt)
 	}
 	current_cyl = &minirt->cylinder[minirt->cyl_count];
 	ret = parse_cyl_data(split, current_cyl);
-	if (ret == MRT_OUT_OF_BOUNDS)
-		return (MRT_BAD_COLOUR);
+	if (ret != MRT_OK)
+		return (ret);
 	minirt->cyl_count++;
 	return (ret);
 }

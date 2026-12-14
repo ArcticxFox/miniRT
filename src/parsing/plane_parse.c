@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   plane_parse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:48:07 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:51:09 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/14 23:31:28 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,9 +64,9 @@ t_errors	plane_parse(char **split, t_tmp_data *minirt)
 	if (ret != MRT_OK)
 		return (ret);
 	i++;
-	ret = parse_colours(split[i], &minirt->plane[minirt->pl_count].rgb);
-	if (ret == MRT_OUT_OF_BOUNDS)
-		return (MRT_BAD_COLOUR);
+	ret = do_colour_parsing(split[i], &minirt->plane[minirt->pl_count].rgb, i);
+	if (ret != MRT_OK)
+		return (ret);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->pl_count++;

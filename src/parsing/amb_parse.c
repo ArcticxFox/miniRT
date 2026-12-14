@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:35:17 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 22:46:45 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/14 23:50:21 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,9 @@ t_errors	amb_parse(char **split, t_tmp_data *minirt)
 	if (minirt->ambient_light.ratio < 0 || minirt->ambient_light.ratio > 1)
 		return (MRT_BAD_LIGHT_RATIO);
 	i++;
-	ret = parse_colours(split[i], &minirt->ambient_light.rgb);
+	ret = do_colour_parsing(split[i], &minirt->ambient_light.rgb, i);
 	if (ret != MRT_OK)
-	{
-		if (ret == MRT_OUT_OF_BOUNDS)
-			return (MRT_BAD_COLOUR);
 		return (ret);
-	}
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->alight_count++;
