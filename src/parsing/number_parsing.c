@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 15:35:08 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:19:08 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/14 18:30:11 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,8 @@
 t_errors	parse_int_array(char **input, mlx_color *rgb, int lower, int upper)
 {
 	int		i;
-	int		*colour[3];
+	int		colour[3];
 
-	colour[0] = (int*)&rgb->r;
-	colour[1] = (int*)&rgb->g;
-	colour[2] = (int*)&rgb->b;
 	i = 0;
 	while (input[i])
 	{
@@ -27,14 +24,16 @@ t_errors	parse_int_array(char **input, mlx_color *rgb, int lower, int upper)
 			return (MRT_PARSE_LINE_ERR);
 		if (!valid_number(input[i]))
 			return (MRT_INVALID_NUM);
-		*colour[i] = ft_atoi(input[i]);
-		printf("fuck me %d\n", *colour[i]);
-		if (*colour[i] < lower || *colour[i] > upper)
+		colour[i] = ft_atoi(input[i]);
+		if (colour[i] < lower || colour[i] > upper)
 			return (MRT_OUT_OF_BOUNDS);
 		i++;
 	}
 	if (i != 3)
 		return (1);
+	rgb->r = colour[0];
+	rgb->g = colour[1];
+	rgb->b = colour[2];
 	return (MRT_OK);
 }
 
@@ -112,7 +111,7 @@ int	valid_float_number(char *str)
 	int	ret;
 
 	if (!str)
-		return (0);
+		return (MRT_PARSE_LINE_ERR);
 	i = 0;
 	if (str[0] == '+' || str[0] == '-')
 		i++;
