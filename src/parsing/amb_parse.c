@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   amb_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:35:17 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 16:50:23 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/14 22:46:45 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,12 @@ t_errors	amb_parse(char **split, t_tmp_data *minirt)
 		return (MRT_BAD_LIGHT_RATIO);
 	i++;
 	ret = parse_colours(split[i], &minirt->ambient_light.rgb);
-	if (ret == MRT_OUT_OF_BOUNDS)
-		ret = MRT_BAD_COLOUR;
+	if (ret != MRT_OK)
+	{
+		if (ret == MRT_OUT_OF_BOUNDS)
+			return (MRT_BAD_COLOUR);
+		return (ret);
+	}
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->alight_count++;
