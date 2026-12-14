@@ -10,8 +10,11 @@ Built using the MacroLibX, this project explores the fundamentals of 3D renderin
 
 ### <u>Compilation</u>
 
-Download the MacroLibX from https://github.com/seekrs/MacroLibX \
-Compile Makefile commands
+Download the MacroLibX:
+- https://github.com/seekrs/MacroLibX \
+- ```make git_clone_mlx``` to git clone MacroLibX \
+
+Compile Makefile commands:
 - ```make``` for optimized version
 - ```make debug``` for debugging
 - ```make clean``` for removing obj
