@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cam_parse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:04:24 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 16:50:51 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 00:07:51 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,6 @@ void	init_camera_basis(t_camera *cam, t_vec rawnov)
 	cam->right = normalize(cross(world_up, cam->forward));
 	cam->up = cross(cam->forward, cam->right);
 	return ;
-}
-
-static int	parse_nov(char *str, t_vec *NOV)
-{
-	int		ret;
-
-	ret = parse_coords(str, NOV, -1.0, 1.0);
-	return (ret);
 }
 
 t_errors	cam_parse(char **split, t_tmp_data *minirt)
@@ -52,7 +44,7 @@ t_errors	cam_parse(char **split, t_tmp_data *minirt)
 		return (MRT_INVALID_NUM);
 	minirt->camera.fov = ft_atoi(split[i]);
 	if (minirt->camera.fov < 0 || minirt->camera.fov > 180)
-		return (MRT_OUT_OF_BOUNDS);
+		return (MRT_BAD_FOV);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->cam_count++;

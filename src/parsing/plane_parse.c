@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:48:07 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 23:31:28 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 00:07:34 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,6 @@ t_errors	expand_obj_array(int *cap, void **obj, size_t size)
 		return (MRT_MALLOC);
 	*cap += 4;
 	return (MRT_OK);
-}
-
-static int	parse_nov(char *str, t_vec *NOV)
-{
-	int		ret;
-
-	ret = parse_coords(str, NOV, -1.0, 1.0);
-	if (ret == MRT_OUT_OF_BOUNDS)
-		return (MRT_BAD_NOV);
-	return (ret);
 }
 
 static t_errors	expand_check(t_tmp_data *minirt)
