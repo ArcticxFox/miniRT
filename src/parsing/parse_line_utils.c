@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_line_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:29 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:37:40 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/14 23:51:10 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,22 @@ t_errors	parse_colours(char *str, mlx_color *rgb)
 	}
 	ret = parse_int_array(colours, rgb, 0, 255);
 	rgb->a = 255;
-	printf("mrt_erro %d\n", ret);
 	ft_free_array(colours);
+	return (ret);
+}
+
+
+t_errors	do_colour_parsing(char *str, mlx_color *rgb, int i)
+{
+	t_errors	ret;
+
+	ret = MRT_OK;
+	ret = parse_colours(split[i], rgb);
+	if (ret != MRT_OK)
+	{
+		if (ret == MRT_OUT_OF_BOUNDS)
+			return (MRT_BAD_COLOUR);
+		return (ret);
+	}
 	return (ret);
 }
