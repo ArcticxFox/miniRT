@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 09:26:06 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 23:30:41 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 00:06:20 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ t_errors	parse_float_array(char **input, t_vec *coords, double lower,
 				double upper);
 t_errors	parse_int_array(char **input, mlx_color *rgb, int lower, int upper);
 t_errors	parse_coords(char *str, t_vec *coords, double lower, double upper);
+t_errors	parse_nov(char *str, t_vec *NOV);
 void		*ft_realloc(void *ptr, int old_size, int new_size);
 t_errors	parse_positive_float(char *input, double *value);
 

@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:29 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 23:51:10 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 00:06:11 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,16 @@ t_errors	parse_coords(char *str, t_vec *coords, double lower, double upper)
 	}
 	ret = parse_float_array(input, coords, lower, upper);
 	ft_free_array(input);
+	return (ret);
+}
+
+t_errors	parse_nov(char *str, t_vec *NOV)
+{
+	t_errors	ret;
+
+	ret = parse_coords(str, NOV, -1.0, 1.0);
+	if (ret == MRT_OUT_OF_BOUNDS)
+		return (MRT_BAD_NOV);
 	return (ret);
 }
 
