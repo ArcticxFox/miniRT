@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sphere_parse.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:50:45 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 15:46:57 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:44:16 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ t_errors	sphere_parse(char **split, t_tmp_data *minirt)
 		return (ret);
 	i++;
 	ret = parse_colours(split[i], &minirt->sphere[minirt->sph_count].rgb);
+	if (ret == MRT_OUT_OF_BOUNDS)
+		return (MRT_BAD_COLOUR);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->sph_count++;
