@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:01:09 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/11 16:51:10 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/14 18:11:33 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,11 @@ t_errors	light_parse(char **split, t_tmp_data *minirt)
 		return (MRT_INVALID_NUM);
 	minirt->light.brightness = ft_atof(split[i]);
 	if (minirt->light.brightness < 0 || minirt->light.brightness > 1)
-		return (MRT_OUT_OF_BOUNDS);
+		return (MRT_BAD_BRIGHTNESS);
+	i++;
+	ret = parse_colours(split[i], &minirt->light.rgb);
+	if (ret == MRT_OUT_OF_BOUNDS)
+		return (MRT_BAD_COLOUR);
 	if (split[i + 1] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	minirt->light_count++;
