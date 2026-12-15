@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:35:17 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 02:13:13 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:32:34 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 t_errors	amb_parse(char **split, t_tmp_data *minirt)
 {
-	int			i;
-	t_errors	ret;
+	int				i;
+	t_errors		ret;
 	t_lib_errors	lib_err;
 
 	i = 0;

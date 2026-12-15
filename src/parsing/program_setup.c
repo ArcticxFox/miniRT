@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   program_setup.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 14:21:48 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:47:40 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 02:30:54 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,10 @@ t_errors	load_scene_info(char *filename, t_tmp_data *minirt)
 	err_ret = lsi_loop(&res, minirt, fd);
 	close(fd);
 	if ((minirt->alight_count != 1 || minirt->light_count != 1
-		|| minirt->cam_count != 1) && err_ret == MRT_OK)
+			|| minirt->cam_count != 1) && err_ret == MRT_OK)
 		return (MRT_INVALID_ALC);
 	if ((minirt->pl_count == 0 && minirt->sph_count == 0
-		&& minirt->cyl_count == 0) && err_ret == MRT_OK)
+			&& minirt->cyl_count == 0) && err_ret == MRT_OK)
 		return (MRT_NO_OBJECTS);
 	return (err_ret);
 }

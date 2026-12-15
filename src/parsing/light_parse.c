@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:01:09 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 02:25:34 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:32:13 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ t_errors	light_parse(char **split, t_tmp_data *minirt)
 	if (ret != MRT_OK)
 		return (ret);
 	i++;
-	ret = check_brightness(split[i], minirt)
+	ret = check_brightness(split[i], minirt);
 	if (ret != MRT_OK)
 		return (ret);
 	i++;

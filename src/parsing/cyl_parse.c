@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:02:42 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 02:17:53 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:28:48 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,30 +29,24 @@ t_errors	parse_positive_float(char *input, double *value)
 
 t_errors	parse_cyl_data(char **split, t_cy *cyl)
 {
-	int			i;
 	t_errors	ret;
 
-	i = 0;
-	ret = parse_coords(split[i], &cyl->center, -DBL_MAX, DBL_MAX);
+	ret = parse_coords(split[0], &cyl->center, -DBL_MAX, DBL_MAX);
 	if (ret != MRT_OK)
 		return (ret);
-	i++;
-	ret = parse_nov(split[i], &cyl->axis_dir);
+	ret = parse_nov(split[1], &cyl->axis_dir);
 	if (ret != MRT_OK)
 		return (ret);
-	i++;
-	ret = parse_positive_float(split[i], &cyl->d);
+	ret = parse_positive_float(split[2], &cyl->d);
 	if (ret != MRT_OK)
 		return (ret);
-	i++;
-	ret = parse_positive_float(split[i], &cyl->h);
+	ret = parse_positive_float(split[3], &cyl->h);
 	if (ret != MRT_OK)
 		return (ret);
-	i++;
-	ret = do_colour_parsing(split[i], &cyl->rgb, i);
+	ret = do_colour_parsing(split[4], &cyl->rgb, i);
 	if (ret != MRT_OK)
 		return (ret);
-	if (split[i + 1] != NULL)
+	if (split[5] != NULL)
 		return (MRT_PARSE_LINE_ERR);
 	return (MRT_OK);
 }

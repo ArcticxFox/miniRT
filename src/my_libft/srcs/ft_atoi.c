@@ -6,13 +6,13 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 09:38:52 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 01:24:26 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:33:15 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/libft.h"
 
-t_lib_errors create_num(char *str, int *i, int *nb, int s)
+static	t_lib_errors	create_num(char *str, int *i, int *nb, int s)
 {
 	int	limit;
 

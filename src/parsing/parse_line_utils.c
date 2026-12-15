@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:29 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 00:06:11 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:31:14 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,6 @@ t_errors	parse_colours(char *str, mlx_color *rgb)
 	ft_free_array(colours);
 	return (ret);
 }
-
 
 t_errors	do_colour_parsing(char *str, mlx_color *rgb, int i)
 {

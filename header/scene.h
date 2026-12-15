@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scene.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 15:48:10 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/14 18:01:35 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 02:34:15 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ typedef struct s_amb_light
 
 typedef struct s_light
 {
-	t_vec	lightpoint;
-	double	brightness;
+	t_vec		lightpoint;
+	double		brightness;
 	mlx_color	rgb;
 }	t_light;
 

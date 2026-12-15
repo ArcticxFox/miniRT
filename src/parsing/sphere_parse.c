@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 08:50:45 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 23:51:05 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:31:36 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,8 @@ t_errors	sphere_parse(char **split, t_tmp_data *minirt)
 	if (ret != MRT_OK)
 		return (ret);
 	i++;
-	ret = do_colour_parsing(split[i], &minirt->sphere[minirt->sph_count].rgb, i);
+	ret = do_colour_parsing(split[i],
+			&minirt->sphere[minirt->sph_count].rgb, i);
 	if (ret != MRT_OK)
 		return (ret);
 	if (split[i + 1] != NULL)

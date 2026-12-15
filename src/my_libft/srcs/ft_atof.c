@@ -6,13 +6,13 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 08:55:32 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 01:47:53 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:33:28 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/libft.h"
 
-static t_lib_errors	create_whole(const char *str, int *i, double *nb)
+static	t_lib_errors	create_whole(const char *str, int *i, double *nb)
 {
 	int	digit;
 
@@ -27,7 +27,7 @@ static t_lib_errors	create_whole(const char *str, int *i, double *nb)
 	return (LIB_OK);
 }
 
-static t_lib_errors create_fraction(const char *str, int *i, double *nb)
+static	t_lib_errors	create_fraction(const char *str, int *i, double *nb)
 {
 	double	fraction;
 	double	digit;
