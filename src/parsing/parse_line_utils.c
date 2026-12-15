@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 11:21:29 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 18:31:49 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:48:56 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,12 @@ t_errors	parse_nov(char *str, t_vec *NOV)
 	t_errors	ret;
 
 	ret = parse_coords(str, NOV, -1.0, 1.0);
-	if (ret == MRT_OUT_OF_BOUNDS)
-		return (MRT_BAD_NOV);
+	if (ret != MRT_OK)
+	{
+		if (ret == MRT_OUT_OF_BOUNDS)
+			return (MRT_BAD_NOV);
+		return (ret);
+	}
 	if (NOV->x == 0 && NOV->y == 0 && NOV->z == 0)
 		return (MRT_NULL_VECTOR);
 	if (!is_normalised(*NOV))
