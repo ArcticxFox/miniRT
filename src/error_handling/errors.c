@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 10:13:59 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 12:52:09 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:10:16 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,9 @@ void	print_error(t_errors error)
 		"Cannot load more than INT_MAX objects",
 		"Scene must have one camera, light, and ambient light source",
 		"Scene must have at least one sphere, plane, or cylinder",
-		"Value out of valid boundaries"
+		"Value out of valid boundaries",
+		"Orientation vectors cannot have values of 0,0,0",
+		"Vector inputs do not make a normalized orientation vector"
 	};
 
 	if (error != MRT_ERRNO)

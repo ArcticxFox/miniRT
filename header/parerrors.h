@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parerrors.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 10:14:39 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:39:26 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 18:11:06 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,10 @@ typedef enum e_errors
 	MRT_INVALID_ALC,
 	MRT_NO_OBJECTS,
 	MRT_OUT_OF_BOUNDS,
+	MRT_NULL_VECTOR,
+	MRT_NON_NORMALISED,
 	MRT_ERRNO,
-	MRT_OK,
+	MRT_OK
 }	t_errors;
 
 void	print_error(t_errors error);
