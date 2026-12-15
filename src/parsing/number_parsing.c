@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   number_parsing.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 15:35:08 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/14 18:30:11 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 01:58:24 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 t_errors	parse_int_array(char **input, mlx_color *rgb, int lower, int upper)
 {
-	int		i;
-	int		colour[3];
+	int				i;
+	int				colour[3];
+	t_lib_errors	lib_err;
 
 	i = 0;
 	while (input[i])
@@ -24,7 +25,9 @@ t_errors	parse_int_array(char **input, mlx_color *rgb, int lower, int upper)
 			return (MRT_PARSE_LINE_ERR);
 		if (!valid_number(input[i]))
 			return (MRT_INVALID_NUM);
-		colour[i] = ft_atoi(input[i]);
+		colour[i] = ft_atoi(input[i], &lib_err);
+		if (lib_err != LIB_OK)
+			return (MRT_OUT_OF_BOUNDS);
 		if (colour[i] < lower || colour[i] > upper)
 			return (MRT_OUT_OF_BOUNDS);
 		i++;
@@ -39,8 +42,9 @@ t_errors	parse_int_array(char **input, mlx_color *rgb, int lower, int upper)
 
 t_errors	parse_float_array(char **in, t_vec *coords, double low, double up)
 {
-	int		i;
-	double	*coordinate[3];
+	int				i;
+	double			*coordinate[3];
+	t_lib_errors	lib_err;
 
 	coordinate[0] = &coords->x;
 	coordinate[1] = &coords->y;
@@ -52,7 +56,9 @@ t_errors	parse_float_array(char **in, t_vec *coords, double low, double up)
 			return (MRT_PARSE_LINE_ERR);
 		if (!valid_float_number(in[i]))
 			return (MRT_INVALID_NUM);
-		(*coordinate)[i] = ft_atof(in[i]);
+		(*coordinate)[i] = ft_atof(in[i], &lib_err);
+		if (lib_err != LIB_OK)
+			return (MRT_OUT_OF_BOUNDS);
 		if ((*coordinate)[i] < low || (*coordinate)[i] > up)
 			return (MRT_OUT_OF_BOUNDS);
 		i++;

@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:02:42 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 00:07:45 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 02:17:53 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,14 @@
 
 t_errors	parse_positive_float(char *input, double *value)
 {
+	t_lib_errors	lib_err;
+
+	lib_err = LIB_OK;
 	if (!valid_float_number(input))
 		return (MRT_INVALID_NUM);
-	*value = ft_atof(input);
+	*value = ft_atof(input, &lib_err);
+	if (lib_err != LIB_OK)
+		return (MRT_OUT_OF_BOUNDS);
 	if (*value <= 0)
 		return (MRT_NEGATIVE_VALUE);
 	return (MRT_OK);
