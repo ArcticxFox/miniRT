@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   arithmetics.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 16:33:05 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/15 13:48:38 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 18:08:58 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ t_vec	cross(t_vec a, t_vec b);
 t_vec	multiply_scalar(t_vec vec1, double t);
 t_vec	normalize(t_vec v);
 double	vec_lenght(t_vec vec);
+bool	is_normalised(t_vec vec);
 t_vec	ray_at(t_ray ray, double t);
 
 t_quat	quat_multiply(t_quat a, t_quat b);

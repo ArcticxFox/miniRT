@@ -3,14 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   vector_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
+/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:01:06 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/15 13:48:35 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/15 18:42:10 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "mini_rt.h"
+
+bool	is_normalised(t_vec vec)
+{
+	double	len;
+
+	len = vec_lenght(vec);
+	if (fabs(len - 1.0) < 1e-3)
+		return (true);
+	return (false);
+}
 
 double	vec_lenght(t_vec vec)
 {
