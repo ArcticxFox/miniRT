@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   scene_utils_ray_color.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
+/*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:19:05 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/11/30 13:22:48 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:50:59 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static mlx_color	set_colour_value(t_ambient_rgb *amb, t_hit *hit, double *d)
 
 static mlx_color	obj_clr(t_mlx *mlx, t_hit *hit, t_hit *s_hit, t_query *qry)
 {
+	t_vec			to_light;
 	t_vec			light_dir;
 	double			light_distance;
 	double			diffuse;
@@ -54,16 +55,16 @@ static mlx_color	obj_clr(t_mlx *mlx, t_hit *hit, t_hit *s_hit, t_query *qry)
 	*hit = *qry->hit;
 	amb_light = set_amb_light_value(hit, mlx);
 	light_dir = normalize(sub(mlx->scene.light.lightpoint, hit->point));
-	light_distance = vec_lenght(sub(mlx->scene.light.lightpoint, hit->point));
-	diffuse = dot(hit->normal, light_dir);
-	if (diffuse < 0.0)
-		diffuse = 0.0;
-	else
+	diffuse = fmax(0.0f, dot(hit->normal, light_dir));
+	if (diffuse > 0.0f)
 	{
-		qry->iv = (t_interval){0.001f, light_distance};
-		qry->ray = (t_ray){.dir = light_dir,
-			.origin = add(hit->point, multiply_scalar(hit->normal, 0.001))};
+		qry->ray.origin = add(hit->point, multiply_scalar(hit->normal, 0.001));
+		to_light = sub(mlx->scene.light.lightpoint, qry->ray.origin);
+		light_dir = normalize(to_light);
+		light_distance = vec_lenght(to_light);
+		qry->iv = (t_interval){0.001f, light_distance - 0.001f};
 		qry->hit = s_hit;
+		qry->ray.dir = light_dir;
 		if (hit_objects(&mlx->scene.items, qry))
 			diffuse = 0.0;
 	}
