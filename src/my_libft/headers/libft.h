@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 10:42:48 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/08/11 11:50:20 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 01:50:14 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,19 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
+# include <float.h>
+# include <limits.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 10
 
 # endif
+
+typedef enum e_lib_errors
+{
+	LIB_OVERFLOW,
+	LIB_OK
+}	t_lib_errors;
 
 typedef struct s_list
 {
@@ -33,7 +41,7 @@ ssize_t	ft_printf(const char *format, ...)__attribute__((format(printf, 1, 2)));
 char	*get_next_line(int fd);
 
 void	ft_free_array(char **arr);
-double	ft_atof(char *str);
+double	ft_atof(const char *str, t_lib_errors *err);
 int		ft_isalnum(int c);
 int		ft_isalpha(int c);
 int		ft_isascii(int c);
@@ -41,7 +49,7 @@ int		ft_isdigit(int c);
 int		ft_isprint(int c);
 int		ft_tolower(int c);
 int		ft_toupper(int c);
-int		ft_atoi(const char *str);
+int		ft_atoi(const char *str, t_lib_errors *err);
 char	*ft_strchr(const char *s, int c);
 size_t	ft_strlen(const char *s);
 int		ft_strcmp(const char *s1, const char *s2);

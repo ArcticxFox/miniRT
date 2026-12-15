@@ -6,13 +6,30 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 09:38:52 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/02/15 13:43:47 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 01:24:26 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/libft.h"
 
-int	ft_atoi(const char *str)
+t_lib_errors create_num(char *str, int *i, int *nb, int s)
+{
+	int	limit;
+
+	limit = INT_MIN;
+	if (s > 0)
+		limit = -INT_MAX;
+	while (str[*i] >= '0' && str[*i] <= '9')
+	{
+		if (*nb < (limit + (str[*i] - '0')) / 10)
+			return (LIB_OVERFLOW);
+		*nb = *nb * 10 - (str[*i] - '0');
+		(*i)++;
+	}
+	return (LIB_OK);
+}
+
+int	ft_atoi(const char *str, t_lib_errors *err)
 {
 	int	i;
 	int	nb;
@@ -21,6 +38,7 @@ int	ft_atoi(const char *str)
 	i = 0;
 	nb = 0;
 	s = 1;
+	*err = LIB_OK;
 	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
 		i++;
 	if (str[i] == '+' || str[i] == '-')
@@ -31,10 +49,8 @@ int	ft_atoi(const char *str)
 	}
 	if (!(str[i] >= '0' && str[i] <= '9'))
 		return (0);
-	while (str[i] >= '0' && str[i] <= '9')
-	{
-		nb = nb * 10 + (str[i] - '0');
-		i++;
-	}
-	return (nb * s);
+	*err = create_num(str, &i, &nb, s);
+	if (*err != LIB_OK)
+		return (0);
+	return (nb * -s);
 }
