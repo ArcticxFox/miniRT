@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 10:13:59 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 01:56:08 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:52:09 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	print_error(t_errors error)
 		"Cannot load more than INT_MAX objects",
 		"Scene must have one camera, light, and ambient light source",
 		"Scene must have at least one sphere, plane, or cylinder",
-		"Value overflow"
+		"Value out of valid boundaries"
 	};
 
 	if (error != MRT_ERRNO)
