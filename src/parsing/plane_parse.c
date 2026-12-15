@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 11:48:07 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 00:07:34 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:41:09 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ t_errors	plane_parse(char **split, t_tmp_data *minirt)
 	if (ret != MRT_OK)
 		return (ret);
 	i++;
-	ret = do_colour_parsing(split[i], &minirt->plane[minirt->pl_count].rgb, i);
+	ret = do_colour_parsing(split[i], &minirt->plane[minirt->pl_count].rgb);
 	if (ret != MRT_OK)
 		return (ret);
 	if (split[i + 1] != NULL)

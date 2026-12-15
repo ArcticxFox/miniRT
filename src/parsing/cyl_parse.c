@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:02:42 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 02:28:48 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:41:17 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ t_errors	parse_cyl_data(char **split, t_cy *cyl)
 	ret = parse_positive_float(split[3], &cyl->h);
 	if (ret != MRT_OK)
 		return (ret);
-	ret = do_colour_parsing(split[4], &cyl->rgb, i);
+	ret = do_colour_parsing(split[4], &cyl->rgb);
 	if (ret != MRT_OK)
 		return (ret);
 	if (split[5] != NULL)
