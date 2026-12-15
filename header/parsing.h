@@ -6,7 +6,7 @@
 /*   By: dlanehar <dlanehar@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 09:26:06 by dlanehar          #+#    #+#             */
-/*   Updated: 2026/12/15 00:06:20 by dlanehar         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:05:45 by dlanehar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ t_errors	lsi_loop(char **res, t_tmp_data *minirt, int fd);
 t_errors	parse_line(char *line, t_tmp_data *minirt);
 
 char		**split_multi_comma(char *str, t_errors *err);
-t_errors	do_colour_parsing(char *str, mlx_color *rgb, int i);
+t_errors	do_colour_parsing(char *str, mlx_color *rgb);
 t_errors	parse_colours(char *str, mlx_color *rgb);
 int			valid_number(char *str);
 int			valid_float_number(char *str);
