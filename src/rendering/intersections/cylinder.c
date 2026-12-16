@@ -6,7 +6,7 @@
 /*   By: ejones <ejones.42angouleme@gmail.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/22 15:51:43 by ejones            #+#    #+#             */
-/*   Updated: 2026/12/01 18:42:34 by ejones           ###   ########.fr       */
+/*   Updated: 2026/12/16 13:26:41 by ejones           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ bool	check_cap(t_cy *cy, t_query *query, double sign, double denom)
 	if (fabs(denom) < 1e-8)
 		return (false);
 	t = dot(sub(center, query->ray.origin), cy->axis_dir) / denom;
-	if (t <= query->iv.min || query->iv.max <= t)
+	if (t <= query->iv.min || query->iv.max + 1e-8 <= t)
 		return (false);
 	p = ray_at(query->ray, t);
 	oc = sub(p, center);
@@ -96,7 +96,7 @@ bool	hit_cylinder(t_cy *cy, t_query *query)
 		i = 0;
 		while (i < 2 && !hit)
 		{
-			if (roots[i] > query->iv.min && roots[i] < query->iv.max)
+			if (roots[i] > query->iv.min && roots[i] < query->iv.max + 1e-8)
 				hit = check_cylinder_roots(cy, query, roots[i]);
 			++i;
 		}
